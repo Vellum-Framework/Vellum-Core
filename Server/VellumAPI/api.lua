@@ -5,7 +5,14 @@ Vellum.Loader = Vellum.Loader or {}
 Vellum.Loader.AsyncJobs = Vellum.Loader.AsyncJobs or {}
 Vellum.Net = Vellum.Net or {}
 Vellum.Net.Handlers = Vellum.Net.Handlers or {}
+Vellum.Players = Vellum.Players or {}
+Vellum.Players.PlayerList = Vellum.Players.PlayerList or {}
+Vellum.Webhooks = Vellum.Webhooks or {}
+Vellum.Config = require("gamemodes.Vellum-Framework.Vellum-Core.config")
 require("gamemodes.Vellum-Framework.Vellum-Core.Server.VellumAPI.events")
+require("gamemodes.Vellum-Framework.Vellum-Core.Server.VellumAPI.webhooks")
+require("gamemodes.Vellum-Framework.Vellum-Core.Server.VellumAPI.player")
+require("gamemodes.Vellum-Framework.Vellum-Core.Server.VellumAPI.webhooks")
 
 
 function Vellum.RegisterAPI(APIName, APITable)

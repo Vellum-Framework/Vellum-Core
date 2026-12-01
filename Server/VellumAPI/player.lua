@@ -1,0 +1,26 @@
+function OnPlayerConnect(pid)
+    Vellum.Players.PlayerList[pid] = {}
+    Vellum.Players.PlayerList[pid].Name = GetPlayerName(pid)
+    Vellum.Players.PlayerList[pid].HWID = GetPlayerHwid(pid)
+    Vellum.Players.PlayerList[pid].SteamID = GetPlayerSteamId(pid)
+
+    if Vellum.Config.Webhooks.PlayerJoin.Enabled then
+        Vellum.Webhooks.SendWebhook(Vellum.Config.Webhooks.PlayerJoin.JoinWebhookURL, "Player Joined")
+    end
+end
+
+function OnPlayerDisconnect(pid)
+    if Vellum.Config.Webhooks.PlayerLeave.Enabled then
+        Vellum.Webhooks.SendWebhook(Vellum.Config.Webhooks.PlayerLeave.LeaveWebhookURL, "Player Left")
+    end
+    Vellum.Players.PlayerList[pid] = nil
+end
+
+
+function Vellum.Players.GetPlayerList()
+    return Vellum.Players.PlayerList
+end
+
+function Vellum.Players.GetPlayerInfo(pid)
+    return Vellum.Players.PlayerList[pid]
+end
