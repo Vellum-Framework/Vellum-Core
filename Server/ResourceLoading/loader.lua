@@ -59,10 +59,7 @@ for key, value in ipairs(ResourceList) do
 
         -- Loading the actual mod
         if dependenciesMet == true and VellumManifest ~= nil then
-            if VellumManifest.ModType == "Server" or VellumManifest.ModType == "Both" then
-                LoadIsolatedScript(value.ResourceName, "gamemodes/Vellum-Framework/ExternalScripts/" .. value.ResourceName .. "/Server/main.lua")
-            end
-
+            LoadIsolatedScript(value.ResourceName, "gamemodes/Vellum-Framework/ExternalScripts/" .. value.ResourceName .. "/Server/main.lua")
         end
     end
 end

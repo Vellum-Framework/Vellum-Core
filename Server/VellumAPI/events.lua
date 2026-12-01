@@ -5,22 +5,12 @@ end
 
 function Vellum.Net.Send(modName, eventName, playerId, payload)
     local fullEvent = modName .. ":" .. eventName
-    local encoded = payload ~= nil and json.encode(payload) or "{}"
-
-    SendClientEvent(playerId, fullEvent, encoded)
+    SendClientEvent(playerId, fullEvent, payload)
 end
 
 function OnClientEvent(pID, eventName, payload)
     local handler = Vellum.Net.Handlers[eventName]
     if not handler then return end
 
-    local data = {}
-    if payload and payload ~= "" then
-        local ok, decoded = pcall(json.decode, payload)
-        if ok then
-            data = decoded
-        end
-    end
-
-    handler(pID, data)
+    handler(pID, payload)
 end
