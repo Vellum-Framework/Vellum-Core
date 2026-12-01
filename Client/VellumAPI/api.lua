@@ -4,3 +4,15 @@ Vellum.APIListeners = Vellum.APIListeners or {}
 Vellum.Loader = Vellum.Loader or {}
 Vellum.Loader.AsyncJobs = Vellum.Loader.AsyncJobs or {}
 require("gamemodes.Vellum-Framework.Vellum-Core.Client.VellumAPI.events")
+
+function Vellum.RegisterAPI(APIName, APITable)
+    if APIName == "" or APIName == nil or APITable == nil then
+        return
+    else
+        Vellum.API[APIName] = APITable
+    end
+end
+
+function Vellum.GetAPI(APIName)
+    return Vellum.API[APIName]
+end
