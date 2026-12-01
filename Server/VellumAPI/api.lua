@@ -3,6 +3,8 @@ Vellum.API = Vellum.API or {}
 Vellum.APIListeners = Vellum.APIListeners or {}
 Vellum.Loader = Vellum.Loader or {}
 Vellum.Loader.AsyncJobs = Vellum.Loader.AsyncJobs or {}
+Vellum.Net = Vellum.Net or {}
+Vellum.Net.Handlers = Vellum.Net.Handlers or {}
 require("gamemodes.Vellum-Framework.Vellum-Core.Server.VellumAPI.events")
 
 

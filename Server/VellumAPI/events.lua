@@ -1,7 +1,3 @@
-Vellum = Vellum or {}
-Vellum.Net = Vellum.Net or {}
-Vellum.Net.Handlers = Vellum.Net.Handlers or {}
-
 function Vellum.Net.CreateListener(modName, eventName, handler)
     local fullEvent = modName .. ":" .. eventName
     Vellum.Net.Handlers[fullEvent] = handler
