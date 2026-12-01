@@ -12,7 +12,6 @@ Vellum.Config = require("gamemodes.Vellum-Framework.Vellum-Core.config")
 require("gamemodes.Vellum-Framework.Vellum-Core.Server.VellumAPI.events")
 require("gamemodes.Vellum-Framework.Vellum-Core.Server.VellumAPI.webhooks")
 require("gamemodes.Vellum-Framework.Vellum-Core.Server.VellumAPI.player")
-require("gamemodes.Vellum-Framework.Vellum-Core.Server.VellumAPI.webhooks")
 
 
 function Vellum.RegisterAPI(APIName, APITable)
