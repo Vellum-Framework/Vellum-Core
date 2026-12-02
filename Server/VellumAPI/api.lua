@@ -9,9 +9,14 @@ Vellum.Players = Vellum.Players or {}
 Vellum.Players.PlayerList = Vellum.Players.PlayerList or {}
 Vellum.Webhooks = Vellum.Webhooks or {}
 Vellum.Config = require("gamemodes.Vellum-Framework.Vellum-Core.config")
+Vellum.Versioner = Vellum.Versioner or {}
+Vellum.Print = Vellum.Print or {}
+Vellum.CoreManifest = require("gamemodes.Vellum-Framework.Vellum-Core.Vellum-Manifest")
+require("gamemodes.Vellum-Framework.Vellum-Core.Server.VellumAPI.print")
 require("gamemodes.Vellum-Framework.Vellum-Core.Server.VellumAPI.events")
 require("gamemodes.Vellum-Framework.Vellum-Core.Server.VellumAPI.webhooks")
 require("gamemodes.Vellum-Framework.Vellum-Core.Server.VellumAPI.player")
+require("gamemodes.Vellum-Framework.Vellum-Core.Server.VellumAPI.versioner")
 
 
 function Vellum.RegisterAPI(APIName, APITable)
