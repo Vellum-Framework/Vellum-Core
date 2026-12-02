@@ -1,4 +1,6 @@
 local VellumCoreConfig = {
+    DebugMode = true,
+
     Webhooks = {
         PlayerJoin = {
             Enabled = true,

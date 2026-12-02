@@ -1,4 +1,4 @@
-function OnPlayerConnect(pid)
+function OnPlayerSpawn(pid)
     Vellum.Players.PlayerList[pid] = {}
     Vellum.Players.PlayerList[pid].Name = GetPlayerName(pid)
     Vellum.Players.PlayerList[pid].HWID = GetPlayerHwid(pid)
