@@ -5,7 +5,13 @@ end
 
 function Vellum.Net.Send(modName, eventName, playerId, payload)
     local fullEvent = modName .. ":" .. eventName
-    SendClientEvent(playerId, fullEvent, payload)
+    local encodedPayload
+    if type(payload) == "table" then
+        encodedPayload = JsonEncode(payload)
+    else
+        encodedPayload = payload
+    end
+    SendClientEvent(playerId, fullEvent, encodedPayload)
 end
 
 function OnClientEvent(pID, eventName, payload)

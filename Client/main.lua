@@ -17,7 +17,14 @@ end
 
 function Vellum.Net.Send(modName, eventName, payload)
     local fullEvent = modName .. ":" .. eventName
-    SendServerEvent(fullEvent, payload)
+        local encodedPayload
+    if type(payload) == "table" then
+        encodedPayload = JsonEncode(payload)
+    else
+        encodedPayload = payload
+    end
+
+    SendServerEvent(fullEvent, encodedPayload)
 end
 
 function OnServerEvent(eventName, payload)
@@ -27,7 +34,10 @@ function OnServerEvent(eventName, payload)
 end
 
 -- #### End Client Side Events ####
-
 Vellum.Net.CreateListener("Vellum-Core", "ShowNotification", function(text)
     ShowNotification(text)
+end)
+
+Vellum.Net.CreateListener("Vellum-Core", "ClientSendNewPlayerConnectionData", function(payload)
+    Vellum.Net.Send("Vellum-Core", "NewPlayerConnected", payload)
 end)

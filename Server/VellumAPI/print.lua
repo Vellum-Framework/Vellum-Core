@@ -48,3 +48,21 @@ function Vellum.Print.PrintLog(color, bold, isErrorMessage, text, modName, modNa
     message = modNamePrefix .. message
     Log(message)
 end
+
+-- Copied the code from a stack overflow comment in this thread: https://stackoverflow.com/questions/9168058/how-to-dump-a-table-to-console
+local function dump(o)
+   if type(o) == 'table' then
+      local s = '{ '
+      for k,v in pairs(o) do
+         if type(k) ~= 'number' then k = '"'..k..'"' end
+         s = s .. '['..k..'] = ' .. dump(v) .. ','
+      end
+      return s .. '} '
+   else
+      return tostring(o)
+   end
+end
+
+function Vellum.Print.DumpTable(table)
+    Log(dump(table))
+end
