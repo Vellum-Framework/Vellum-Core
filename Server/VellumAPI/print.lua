@@ -13,6 +13,13 @@ local printColors = {
     ["BrightCyan"] = "96"
 }
 
+--- Will allow you to print things in a more pretty way
+---@param color string The color you want your text to be in
+---@param bold boolean Should this message be bold
+---@param isErrorMessage boolean Is this an error message
+---@param text string What you want the print to say
+---@param modName string The name of your script/mod
+---@param modNameColor string The color you want your mod name to show up as in the print
 function Vellum.Print.PrintLog(color, bold, isErrorMessage, text, modName, modNameColor)
     local styleCodes = {}
     if bold then
@@ -63,6 +70,8 @@ local function dump(o)
    end
 end
 
+--- Will dump an entire lua table and all its children
+---@param table table The table you want to dump
 function Vellum.Print.DumpTable(table)
     Log(dump(table))
 end

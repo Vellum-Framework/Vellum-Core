@@ -1,3 +1,6 @@
+--- Will send a webhook message to discord
+---@param webhookURL string The webhook link to send the webhook too
+---@param webhookString string What you want the webhook to say
 function Vellum.Webhooks.SendWebhook(webhookURL, webhookString)
     HttpRequest(webhookURL, {
         method = "POST",

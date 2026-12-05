@@ -17,10 +17,15 @@ function OnPlayerDisconnect(pid)
     Vellum.Players.PlayerList[pid] = nil
 end
 
+--- Will return the player list with all the data that Vellum-Core has on the players
+---@return table
 function Vellum.Players.GetPlayerList()
     return Vellum.Players.PlayerList
 end
 
+--- Will return the info of one specific player
+---@param pid integer The playerId
+---@return table -- Will return the players data
 function Vellum.Players.GetPlayerInfo(pid)
     return Vellum.Players.PlayerList[pid]
 end

@@ -33,6 +33,10 @@ local function IsNewerVersion(latestVersion, currentVersion)
     return false
 end
 
+-- Granted no script ever calls this function as Vellum-Core handles version checking automatically through a scripts VFManifest.lua file
+---@param currentVersion string The current version of the script
+---@param githubLink string The link to the scripts github latest release
+---@param modName string The name of the mod
 function Vellum.Versioner.CheckForUpdates(currentVersion, githubLink, modName)
     if currentVersion ~= "" and githubLink ~= "" and modName ~= "" then
         HttpRequest(
