@@ -3,7 +3,7 @@ function OnPlayerSpawn(pid)
     Vellum.Players.PlayerList[pid].Name = GetPlayerName(pid)
     Vellum.Players.PlayerList[pid].HWID = GetPlayerHwid(pid)
     Vellum.Players.PlayerList[pid].SteamID = GetPlayerSteamId(pid)
-    Vellum.Net.Send("Vellum-Core", "ClientSendNewPlayerConnectionData", pid, Vellum.Players.PlayerList[pid])
+    Vellum.Net.Send("Vellum-Core:ClientSendNewPlayerConnectionData", pid, Vellum.Players.PlayerList[pid])
 
     if Vellum.Config.Webhooks.PlayerJoin.Enabled then
         Vellum.Webhooks.SendWebhook(Vellum.Config.Webhooks.PlayerJoin.JoinWebhookURL, "Player Joined")

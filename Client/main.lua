@@ -36,6 +36,6 @@ Vellum.Net.CreateListener("Vellum-Core:ShowNotification", function(text)
     ShowNotification(text)
 end)
 
-Vellum.Net.CreateListener("Vellum-CoreClientSendNewPlayerConnectionData", function(payload)
+Vellum.Net.CreateListener("Vellum-Core:ClientSendNewPlayerConnectionData", function(payload)
     Vellum.Net.Send("Vellum-Core:NewPlayerConnected", payload)
 end)
