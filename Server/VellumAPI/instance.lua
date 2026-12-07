@@ -8,7 +8,7 @@ function Vellum.Instance.InstancePlayers(players)
     if type(players) == "table" then
         Vellum.Instance.TotalInstances = Vellum.Instance.TotalInstances + 1
         Vellum.Instance.Instances[Vellum.Instance.TotalInstances] = { playersInInstance = {} }
-        for key, value in players do
+        for index, value in ipairs(players) do
             SetPlayerVirtualWorld(value, Vellum.Instance.TotalInstances)
             Vellum.Instance.Instances[Vellum.Instance.TotalInstances][value] = true
         end

@@ -1,5 +1,10 @@
 local db = GetDatabase()
 
+function Vellum.Database.GetDBHandle()
+    return db
+end
+
+
 db:Execute([[
     CREATE TABLE IF NOT EXISTS `players` (
         `steam_id` VARCHAR(255) NOT NULL,
