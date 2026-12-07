@@ -14,13 +14,13 @@ Vellum.Instance = Vellum.Instance or {}
 Vellum.Database = Vellum.Database or {}
 Vellum.CoreManifest = require("gamemodes.Vellum-Framework.Vellum-Core.Vellum-Manifest")
 Vellum.Config = require("gamemodes.Vellum-Framework.Vellum-Core.config")
+require("gamemodes.Vellum-Framework.Vellum-Core.Server.VellumAPI.database")
 require("gamemodes.Vellum-Framework.Vellum-Core.Server.VellumAPI.print")
 require("gamemodes.Vellum-Framework.Vellum-Core.Server.VellumAPI.webhooks")
 require("gamemodes.Vellum-Framework.Vellum-Core.Server.VellumAPI.events")
 require("gamemodes.Vellum-Framework.Vellum-Core.Server.VellumAPI.player")
 require("gamemodes.Vellum-Framework.Vellum-Core.Server.VellumAPI.versioner")
 require("gamemodes.Vellum-Framework.Vellum-Core.Server.VellumAPI.instance")
-require("gamemodes.Vellum-Framework.Vellum-Core.Server.VellumAPI.database")
 
 --- This will register your API with Vellum so other scripts can access it.
 ---@param APIName string The name of your API this is how other scripts will be able to ask Vellum for your API

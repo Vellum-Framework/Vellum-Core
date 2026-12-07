@@ -3,6 +3,17 @@ function OnPlayerSpawn(pid)
     Vellum.Players.PlayerList[pid].Name = GetPlayerName(pid)
     Vellum.Players.PlayerList[pid].HWID = GetPlayerHwid(pid)
     Vellum.Players.PlayerList[pid].SteamID = GetPlayerSteamId(pid)
+    Vellum.Players.PlayerList[pid].PID = pid
+    local db = Vellum.Database.GetDBHandle()
+    db:Query("SELECT * FROM players WHERE steam_id = @steamid", { steamid = Vellum.Players.PlayerList[pid].SteamID }, function (rows, err)
+        if not err then
+            if #rows <= 0 then
+                db:Query("INSERT INTO players (`steam_id`, `banned`) VALUES (@steamid, @banned)", { steamid = Vellum.Players.PlayerList[pid].SteamID, banned = false }, function (rows, err)
+                    --
+                end)
+            end
+        end
+    end)
     Vellum.Net.Send("Vellum-Core:ClientSendNewPlayerConnectionData", pid, Vellum.Players.PlayerList[pid])
 
     if Vellum.Config.Webhooks.PlayerJoin.Enabled then
