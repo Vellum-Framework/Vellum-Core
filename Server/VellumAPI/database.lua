@@ -8,7 +8,8 @@ end
 db:Execute([[
     CREATE TABLE IF NOT EXISTS `players` (
         `steam_id` VARCHAR(255) NOT NULL,
-        `banned` BOOLEAN NOT NULL DEFAULT FALSE,
+        `is_banned` BOOLEAN NOT NULL DEFAULT FALSE,
+        `is_admin` BOOLEAN NOT NULL DEFAULT FALSE,
         PRIMARY KEY (`steam_id`)
     );
 

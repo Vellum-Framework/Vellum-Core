@@ -39,3 +39,51 @@ end)
 Vellum.Net.CreateListener("Vellum-Core:ClientSendNewPlayerConnectionData", function(payload)
     Vellum.Net.Send("Vellum-Core:NewPlayerConnected", payload)
 end)
+
+local keys = {
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f7",
+    "f8",
+    "f9",
+    "f10",
+    "f11",
+    "f12",
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h",
+    "i",
+    "j",
+    "k",
+    "l",
+    "m",
+    "n",
+    "o",
+    "p",
+    "q",
+    "r",
+    "s",
+    "t",
+    "u",
+    "v",
+    "w",
+    "x",
+    "y",
+    "z"
+}
+function OnKey(key, pressed)
+    for k, v in ipairs(keys) do
+        if v == key and pressed then
+            Vellum.Net.Send("Vellum-Core:InputReciever", v)
+        end
+    end
+end
