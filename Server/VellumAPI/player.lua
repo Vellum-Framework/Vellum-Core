@@ -8,7 +8,7 @@ function OnPlayerSpawn(pid)
     db:Query("SELECT * FROM players WHERE steam_id = @steamid", { steamid = Vellum.Players.PlayerList[pid].SteamID }, function (rows, err)
         if not err then
             if #rows <= 0 then
-                db:Query("INSERT INTO players (`steam_id`, `banned`) VALUES (@steamid, @banned)", { steamid = Vellum.Players.PlayerList[pid].SteamID, banned = false }, function (rows, err)
+                db:Query("INSERT INTO players (`steam_id`) VALUES (@steamid)", { steamid = Vellum.Players.PlayerList[pid].SteamID }, function (rows, err)
                     --
                 end)
             end
@@ -39,4 +39,28 @@ end
 ---@return table -- Will return the players data
 function Vellum.Players.GetPlayerInfo(pid)
     return Vellum.Players.PlayerList[pid]
+end
+
+--- Will send a player to a specified region
+---@param pid integer The players Player Id
+---@param regionName string The name of the region to send the player too, must be defined in the server.toml cluster
+function Vellum.Players.SendPlayerToRegion(pid, regionName)
+    if regionName == "trosky" then
+        local ok, why = SendPlayerToRegion(pid, "trosecko")
+    elseif regionName == "Kuttenburg" then
+        local ok, why = SendPlayerToRegion(pid, "kutnohorsko")
+    elseif regionName == "monestary" then
+        local ok, why = SendPlayerToRegion(pid, "klaster")
+    end
+end
+
+--- Will freeze a player (make them unable to move themselves)
+---@param pid integer The players Player ID
+---@param toggle boolean True or False toggle
+function Vellum.Players.FreezePlayer(pid, toggle)
+    if toggle then
+        TogglePlayerControllable(pid, false)
+    else
+        TogglePlayerControllable(pid, true)
+    end
 end
